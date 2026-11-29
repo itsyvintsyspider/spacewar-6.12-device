@@ -118,8 +118,40 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0 \
     android.hardware.gatekeeper@1.0.vendor
 
-# Generic Kernel Headers
-TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+# GNSS
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@1.0.vendor \
+    android.hardware.gnss@1.1.vendor \
+    android.hardware.gnss@2.0.vendor \
+    android.hardware.gnss@2.1.vendor
+
+# Missing from the vendor blob set; loc_launcher aborts without libgps.utils
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/blobs/libgps.utils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgps.utils.so
+
+# GNSS HAL: hardware/qcom/gps isn't in the tree, so ship the stock service and the libs it, xtra and slim load
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/android.hardware.gnss@2.1-service-qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.gnss@2.1-service-qti \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/android.hardware.gnss@2.1-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss@2.1-service-qti.rc \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/libgnss.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgnss.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/libloc_core.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libloc_core.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/liblocation_api.so:$(TARGET_COPY_OUT_VENDOR)/lib64/liblocation_api.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/android.hardware.gnss@2.1-impl-qti.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.gnss@2.1-impl-qti.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/libbatching.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbatching.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/libgeofencing.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgeofencing.so \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/gps.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps.conf \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/flp.conf:$(TARGET_COPY_OUT_VENDOR)/etc/flp.conf \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/gnss_antenna_info.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gnss_antenna_info.conf \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/seccomp/gnss@2.0-base.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/gnss@2.0-base.policy \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/seccomp/gnss@2.0-xtra-daemon.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/gnss@2.0-xtra-daemon.policy \
+    $(DEVICE_PATH)/prebuilt/blobs/gnss/seccomp/gnss@2.0-xtwifi-client.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/gnss@2.0-xtwifi-client.policy
+
+# GPU
+# Stock adreno-r libgsl with NEEDED libion.so repointed to libion_dmabuf.so;
+# listed first so these win over the adreno-r copies of the same destination.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/gsl/lib/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgsl.so \
+    $(DEVICE_PATH)/prebuilt/gsl/lib64/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgsl.so
 
 # HIDL
 PRODUCT_PACKAGES += \
@@ -152,7 +184,8 @@ PRODUCT_PACKAGES += \
 # Manifests
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/vintf/manifest_yupik.xml \
-    $(DEVICE_PATH)/configs/vintf/manifest_phone1.xml
+    $(DEVICE_PATH)/configs/vintf/manifest_phone1.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest_gnss.xml
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/configs/vintf/phone1_vendor_framework_compatibility_matrix.xml
