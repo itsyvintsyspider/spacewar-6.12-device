@@ -36,7 +36,10 @@ PRODUCT_COPY_FILES += \
 # qti-display.mk forces TARGET_DISP_DIR to the kernel version, so pull the 5.4 display blobs in directly.
 $(call inherit-product, vendor/qcom/common/vendor/display/5.4/display-vendor.mk)
 PRODUCT_COPY_FILES += \
-    device/qcom/common/vendor/display/5.4/advanced_sf_offsets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/advanced_sf_offsets.xml
+    $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/alarms,$(TARGET_COPY_OUT_PRODUCT)/media/audio/alarms) \
+    $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/notifications,$(TARGET_COPY_OUT_PRODUCT)/media/audio/notifications) \
+    $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/ringtones,$(TARGET_COPY_OUT_PRODUCT)/media/audio/ringtones) \
+    $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/ui,$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui)
 
 # Authsecret
 PRODUCT_PACKAGES += \

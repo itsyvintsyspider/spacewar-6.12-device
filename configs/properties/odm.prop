@@ -9,3 +9,8 @@ vendor.audio.feature.vbat.enable=false
 
 # Display
 persist.sys.sf.color_mode=0
+
+# Nothing OS default sounds (stock keeps these in the odm build.prop)
+ro.config.alarm_alert=01_bedside.ogg
+ro.config.notification_sound=01_oi!.ogg
+ro.config.ringtone=01_pneumatic.ogg
