@@ -10,3 +10,7 @@ firmware_directories /mnt/vendor/persist/
 
 # DMA-BUF heaps (no /dev/ion on 6.12)
 /dev/dma_heap/qcom,*     0444    system    system
+
+# Legacy FastRPC (frpc-adsprpc) CDSP nodes; QCOM common only lists the ADSP ones
+/dev/cdsprpc-smd         0664   system     system
+/dev/cdsprpc-smd-secure  0644   system     system

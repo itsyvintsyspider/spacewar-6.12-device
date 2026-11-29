@@ -10,15 +10,12 @@ service spacewar-debuglog /system/bin/sh /system_ext/bin/spacewar-debuglog.sh
     disabled
     seclabel u:r:su:s0
 
-# tipc for netmgrd, guarded by a boot-loop latch (see the script)
+# Suspend tracing: console_suspend=N keeps ramoops recording during suspend, print_times logs each dpm callback
+on boot
+    write /sys/module/printk/parameters/console_suspend N
+    write /sys/power/pm_print_times 1
+    write /sys/power/pm_debug_messages 1
+
+# netmgrd opens AF_TIPC; signed GKI module, so not in the vendor module load list
 on property:init.svc.vendor.modprobe=stopped
-    exec - root root -- /system/bin/sh /system_ext/bin/spacewar-tipc.sh
-
-on property:sys.boot_completed=1
-    start spacewar-tipc-ok
-
-service spacewar-tipc-ok /system/bin/sh -c "sleep 150; rm -f /metadata/spacewar-debug/tipc_try; sync"
-    user root
-    oneshot
-    disabled
-    seclabel u:r:su:s0
+    insmod /vendor_dlkm/lib/modules/tipc.ko
