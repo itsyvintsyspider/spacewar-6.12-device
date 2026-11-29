@@ -96,7 +96,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_DIR)/Image
 TARGET_PREBUILT_KERNEL_HEADERS := $(TARGET_BOARD_KERNEL_HEADERS)
 # Source dir only serves headers_install; the kernel itself stays prebuilt.
-TARGET_KERNEL_SOURCE := $(DEVICE_PATH)/kernel-src
+TARGET_KERNEL_SOURCE := $(DEVICE_PATH)/prebuilt/kernel-src
 TARGET_KERNEL_CONFIG := lahaina_defconfig
 TARGET_FORCE_PREBUILT_KERNEL := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PREBUILT_DIR)/dtbs
@@ -149,10 +149,10 @@ BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 0x06000000
 TARGET_POWERSHARE_NODE := /sys/class/qcom-battery/wireless_boost_en
 
 # Properties
-TARGET_SYSTEM_PROP := $(DEVICE_PATH)/properties/system.prop
-TARGET_PRODUCT_PROP := $(DEVICE_PATH)/properties/product.prop
-TARGET_ODM_PROP := $(DEVICE_PATH)/properties/odm.prop
-TARGET_VENDOR_PROP := $(DEVICE_PATH)/properties/vendor.prop
+TARGET_SYSTEM_PROP := $(DEVICE_PATH)/configs/properties/system.prop
+TARGET_PRODUCT_PROP := $(DEVICE_PATH)/configs/properties/product.prop
+TARGET_ODM_PROP := $(DEVICE_PATH)/configs/properties/odm.prop
+TARGET_VENDOR_PROP := $(DEVICE_PATH)/configs/properties/vendor.prop
 
 # Radio
 ADD_RADIO_FILES := true
@@ -160,7 +160,7 @@ ADD_RADIO_FILES := true
 # Recovery
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 TARGET_NO_RECOVERY := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/fstab.default
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/init/fstab.default
 
 # SELinux
 # Own copy of QC lahaina policy (stock one redeclares vendor_hal_perf2_service).
