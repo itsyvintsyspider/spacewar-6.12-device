@@ -33,8 +33,6 @@ PRODUCT_SHIPPING_API_LEVEL := 31
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/mixer_paths_yupikqrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_yupik/mixer_paths_yupikqrd.xml
 
-# qti-display.mk forces TARGET_DISP_DIR to the kernel version, so pull the 5.4 display blobs in directly.
-$(call inherit-product, vendor/qcom/common/vendor/display/5.4/display-vendor.mk)
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/alarms,$(TARGET_COPY_OUT_PRODUCT)/media/audio/alarms) \
     $(call find-copy-subdir-files,*.ogg,$(DEVICE_PATH)/prebuilt/media/audio/notifications,$(TARGET_COPY_OUT_PRODUCT)/media/audio/notifications) \
@@ -47,10 +45,6 @@ PRODUCT_PACKAGES += \
 
 # AVB
 BOARD_AVB_ENABLE := true
-
-# Audio
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/mixer_paths_yupikqrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_yupik/mixer_paths_yupikqrd.xml
 
 # Camera
 PRODUCT_COPY_FILES += \
@@ -69,20 +63,18 @@ PRODUCT_PACKAGES += \
 # Dalvik
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
-# Debug (6.12 bring-up boot logging, drop once boot is stable)
+# Debug
 PRODUCT_PACKAGES += \
     init.spacewar.debug.rc \
-    spacewar-debuglog.sh \
-    spacewar-tipc.sh
-
-# GKI rfkill must stay signed to export its protected symbols; the module install strips it
-PRODUCT_COPY_FILES += \
-    device/qcom/lahaina-kernel/signed/rfkill.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/rfkill.ko \
-    device/qcom/lahaina-kernel/signed/tipc.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/tipc.ko
+    spacewar-debuglog.sh
 
 # Display
+# qti-display.mk forces TARGET_DISP_DIR to the kernel version, so pull the 5.4 display blobs in directly.
+$(call inherit-product, vendor/qcom/common/vendor/display/5.4/display-vendor.mk)
+
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/displayconfig/display_id_4630946480328692354.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946480328692354.xml
+    device/qcom/common/vendor/display/5.4/advanced_sf_offsets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/advanced_sf_offsets.xml \
+    $(DEVICE_PATH)/configs/displayconfig/display_id_4630946480328692354.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946480328692354.xml
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -170,19 +162,23 @@ PRODUCT_PACKAGES += \
     init.target.rc \
     ueventd.nothing.rc
 
+# ION
 # No /dev/ion on 6.12; vendor libion maps the legacy API onto dma-buf heaps.
 PRODUCT_PACKAGES += libion_dmabuf
 
-# Stock adreno-r libgsl with NEEDED libion.so repointed to libion_dmabuf.so;
-# listed first so these win over the adreno-r copies of the same destination.
+# Kernel
+TARGET_KERNEL_VERSION := 6.12
+TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+
+# GKI rfkill must stay signed to export its protected symbols; the module install strips it
 PRODUCT_COPY_FILES += \
-    device/nothing/phone1/prebuilt/gsl/lib/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgsl.so \
-    device/nothing/phone1/prebuilt/gsl/lib64/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgsl.so
+    device/qcom/lahaina-kernel/signed/rfkill.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/rfkill.ko \
+    device/qcom/lahaina-kernel/signed/tipc.ko:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/tipc.ko
 
 # Keymaster
 PRODUCT_PACKAGES += \
-   android.hardware.keymaster@4.1 \
-   android.hardware.keymaster@4.1.vendor
+    android.hardware.keymaster@4.1 \
+    android.hardware.keymaster@4.1.vendor
 
 # Manifests
 DEVICE_MANIFEST_FILE += \
@@ -193,6 +189,10 @@ DEVICE_MANIFEST_FILE += \
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/configs/vintf/phone1_vendor_framework_compatibility_matrix.xml
 
+# Media
+# No 6.12 bucket in vendor/media; our blobs are 5.4-generation, so pin TARGET_MEDIA_DIR.
+TARGET_MEDIA_DIR := 5.4
+
 # Memtrack
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
@@ -201,7 +201,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
 
-# Neural networks
+# Neural Networks
 PRODUCT_PACKAGES += \
     android.hardware.neuralnetworks@1.3.vendor
 
@@ -218,9 +218,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
     frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.ese.xml \
-    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml
 
-# Nothing-fwk
+# Nothing Framework
 PRODUCT_PACKAGES += \
     nothing-fwk
 
@@ -241,7 +241,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ParanoidGlyphPhone1
 
-# Partitions - Dynamic
+# Partitions
 PRODUCT_BUILD_ODM_IMAGE := true
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
@@ -251,11 +251,11 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += $(DEVICE_PATH)/rootdir/init/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default
 
-# Powershare
-PRODUCT_PACKAGES += \
-    vendor.aospa.powershare-service
+# Platform
+TARGET_BOARD_PLATFORM := lahaina
+QCOM_HARDWARE_VARIANT := sm8350
+TARGET_BOOTLOADER_BOARD_NAME := lahaina
 
-# QTI Components
 TARGET_COMMON_QTI_COMPONENTS := \
     adreno \
     alarm \
@@ -277,6 +277,10 @@ TARGET_COMMON_QTI_COMPONENTS := \
 # Sensors
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+# Powershare
+PRODUCT_PACKAGES += \
+    vendor.aospa.powershare-service
+
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.barometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
@@ -317,13 +321,14 @@ PRODUCT_COPY_FILES += \
 # WLAN
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
-    firmware_wlan_mac.bin_symlink
+    firmware_wlan_mac.bin_symlink \
+    firmware_WCNSS_qcom_cfg.ini_symlink
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
-# System Helper
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.systemhelper@1.0.vendor
+# Vendor
+$(call inherit-product, vendor/nothing/phone1/phone1-vendor.mk)
+# $(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
 
 # Telephony
 # qti-telephony.mk only enables librmnetctl's legacy API (adpl needs it) for kernel <= 5.10.
@@ -336,6 +341,9 @@ PRODUCT_PACKAGES += \
     QtiTelephonyServicePong
 
 # Starts qcrild; the QCOM common makefile skips it for TARGET_KERNEL_VERSION 6.12
+# lahaina defaults to the legacy wlan variant regardless of kernel version; force non-legacy to match 6.12.
+TARGET_WLAN_COMPONENT_VARIANT := wlan
+
 PRODUCT_PACKAGES += \
     init.qcom.legacy_qcrild.rc
 
