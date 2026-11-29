@@ -34,3 +34,39 @@ cc_library_headers {
     vendor: true,
     host_supported: false,
 }
+
+// Pong B4.1 telephony: speaks the HIDL IImsRadio/IRadio this vendor serves, the Nothing/QTI-common ones are AIDL only
+android_app_import {
+    name: "imsPong",
+    apk: "prebuilt/telephony/ims.apk",
+    overrides: ["ims", "imsPhone1"],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "QtiTelephonyPong",
+    apk: "prebuilt/telephony/QtiTelephony.apk",
+    overrides: ["QtiTelephony", "QtiTelephonyPhone1"],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "QtiTelephonyServicePong",
+    apk: "prebuilt/telephony/QtiTelephonyService.apk",
+    overrides: ["QtiTelephonyService"],
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    system_ext_specific: true,
+}

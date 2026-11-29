@@ -29,20 +29,9 @@ AB_OTA_POSTINSTALL_CONFIG += \
 BOARD_SHIPPING_API_LEVEL := 31
 PRODUCT_SHIPPING_API_LEVEL := 31
 
-# Architecture
-TARGET_BOARD_PLATFORM := lahaina
-QCOM_HARDWARE_VARIANT := sm8350
-TARGET_BOOTLOADER_BOARD_NAME := lahaina
-TARGET_KERNEL_VERSION := 6.12
-
-# lahaina defaults to the legacy wlan variant regardless of kernel version; force non-legacy to match 6.12.
-TARGET_WLAN_COMPONENT_VARIANT := wlan
-
-# qti-telephony.mk only enables librmnetctl's legacy API (adpl needs it) for kernel <= 5.10.
-SOONG_CONFIG_rmnetctl_old_rmnet_data := true
-
-# No 6.12 bucket in vendor/media; our blobs are 5.4-generation, so pin TARGET_MEDIA_DIR.
-TARGET_MEDIA_DIR := 5.4
+# Audio
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/mixer_paths_yupikqrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_yupik/mixer_paths_yupikqrd.xml
 
 # qti-display.mk forces TARGET_DISP_DIR to the kernel version, so pull the 5.4 display blobs in directly.
 $(call inherit-product, vendor/qcom/common/vendor/display/5.4/display-vendor.mk)
@@ -296,12 +285,21 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
+# System Helper
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.systemhelper@1.0.vendor
 
-# Proprietary Vendor
-$(call inherit-product, vendor/nothing/phone1/phone1-vendor.mk)
-# Nothing camera disabled for now
-# $(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
+# Telephony
+# qti-telephony.mk only enables librmnetctl's legacy API (adpl needs it) for kernel <= 5.10.
+SOONG_CONFIG_rmnetctl_old_rmnet_data := true
+
+# Pong B4.1 telephony set (HIDL IMS), see Android.bp
+PRODUCT_PACKAGES += \
+    imsPong \
+    QtiTelephonyPong \
+    QtiTelephonyServicePong
 
 # Starts qcrild; the QCOM common makefile skips it for TARGET_KERNEL_VERSION 6.12
 PRODUCT_PACKAGES += \
     init.qcom.legacy_qcrild.rc
+
