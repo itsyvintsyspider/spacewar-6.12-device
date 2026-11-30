@@ -1,0 +1,8 @@
+service vendor.vibrator-phone1 /vendor/bin/hw/android.hardware.vibrator-service.phone1
+    class hal
+    user system
+    group system input
+
+on boot
+    # Direct-play (notification/call/alarm) voltage; higher crackles
+    write /sys/class/qcom-haptics/tune_direct_vmax_mv 2200

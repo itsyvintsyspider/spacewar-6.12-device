@@ -1,0 +1,9 @@
+cc_binary {
+    name: "vibtest",
+    vendor: true,
+    srcs: ["vibtest.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
