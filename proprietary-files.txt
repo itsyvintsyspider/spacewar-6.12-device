@@ -871,7 +871,6 @@ vendor/etc/init/init.ntf.rc
 vendor/etc/permissions/com.nothing.features_vnd.xml
 
 # PD
-vendor/bin/pd-mapper
 vendor/lib64/libpdmapper.so
 vendor/lib64/libpdnotifier.so
 
@@ -984,13 +983,7 @@ vendor/lib64/vendor.qti.hardware.radio.uim@1.2.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libqcrilNr.so
 
 # QMI
-vendor/bin/irsc_util
 vendor/bin/qmipriod
-vendor/bin/qrtr-cfg;DISABLE_CHECKELF
-vendor/bin/qrtr-lookup
-vendor/bin/qrtr-ns;DISABLE_CHECKELF
-vendor/lib/libqrtr.so
-vendor/lib64/libqrtr.so
 vendor/lib/libminksocket.so
 vendor/lib64/libminksocket.so
 vendor/lib/vendor.qti.hardware.vpp@1.1.so
@@ -1065,7 +1058,6 @@ vendor/lib64/libQTEEConnector_vendor.so
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
 # RemoteFS
-vendor/bin/rmt_storage
 vendor/etc/init/vendor.qti.rmt_storage.rc
 
 # SCVE
@@ -1330,7 +1322,6 @@ vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.soter@1.0.so
 
 # TFT
-vendor/bin/tftp_server;DISABLE_CHECKELF
 vendor/etc/init/vendor.qti.tftp.rc
 
 # Thermal
@@ -1591,3 +1582,14 @@ vendor/lib64/libwfddisplayconfig_proprietary.so
 vendor/lib64/libwfdhdcpcp.so
 vendor/lib64/vendor.qti.hardware.sigma_miracast@1.0.so
 vendor/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so;MODULE_SUFFIX=_vendor
+
+# Core daemons (from Pong B4.1)
+vendor/bin/irsc_util|392e9ebeaf7aba1bb6fb5edce7d77af3007a9e95
+vendor/bin/pd-mapper|b88dcc42af803be0bd8b2e9a34d39504465e9f1c
+vendor/bin/qrtr-cfg;DISABLE_CHECKELF|1123fc0144637ba0b9d09b60f241272fa49eb2d0
+vendor/bin/qrtr-lookup|c57e8681807a2afec851f7ee4b9451292d7bd12f
+vendor/bin/qrtr-ns;DISABLE_CHECKELF|ca55aa8d73931243c4a7874e72d495f318863f67
+vendor/bin/rmt_storage|3ae7e019b69c796c10faf2e21aaaf352046c0e25
+vendor/bin/tftp_server;DISABLE_CHECKELF|d880cf176a160c81995f653626e118bc6d3edec7
+vendor/lib/libqrtr.so|cdc9f805fa3c8a29524a8ae493c8974f0ca6b416
+vendor/lib64/libqrtr.so|c1258bc8a0d52bb28de9fa95bbde85067fab0632
