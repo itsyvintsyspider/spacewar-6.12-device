@@ -9,6 +9,13 @@ vendor.audio.feature.vbat.enable=false
 
 # Display
 persist.sys.sf.color_mode=0
+# Blur is composed on the GPU: let SF wake 6.5 ms early for it (the display
+# makefile gives 2 ms) and latch unfinished buffers the AOSP way. These replace
+# the display makefile values; the advanced offsets ignore the early-GL prop.
+debug.sf.enable_advanced_sf_phase_offset=0
+debug.sf.high_fps_early_gl_phase_offset_ns=-6500000
+debug.sf.latch_unsignaled=0
+debug.sf.auto_latch_unsignaled=1
 
 # Nothing OS default sounds (stock keeps these in the odm build.prop)
 ro.config.alarm_alert=01_bedside.ogg
