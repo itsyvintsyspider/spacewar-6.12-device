@@ -1,0 +1,1 @@
+genfscon proc /shell-temp u:object_r:proc_shell_temp:s0

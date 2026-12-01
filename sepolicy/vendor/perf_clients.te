@@ -1,0 +1,3 @@
+# Platform apps and services reaching the QC perf HAL
+allow { priv_app platform_app system_app } vendor_hal_perf2_service:service_manager find;
+binder_call({ priv_app platform_app system_app }, vendor_hal_perf_default)

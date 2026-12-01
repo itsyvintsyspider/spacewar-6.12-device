@@ -3,9 +3,17 @@ genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-conn-1-
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary                                       u:object_r:vendor_sysfs_graphics:s0
 
 # Gestures
-genfscon sysfs /devices/platform/soc/a94000.spi/spi_master/spi0/spi0.0/fts_gesture_fod_pressed          u:object_r:vendor_sysfs_sensors:s0
-genfscon sysfs /devices/platform/soc/a94000.spi/spi_master/spi0/spi0.0/fts_gesture_single_tap_pressed   u:object_r:vendor_sysfs_sensors:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a94000.spi/spi_master/spi0/spi0.0/fts_gesture_fod_pressed          u:object_r:vendor_sysfs_sensors:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a94000.spi/spi_master/spi0/spi0.0/fts_gesture_single_tap_pressed   u:object_r:vendor_sysfs_sensors:s0
 
 # PowerShare
 genfscon sysfs /class/qcom-battery/wireless_boost_en                                                    u:object_r:sysfs_powershare:s0
 genfscon sysfs /class/qcom-battery/wls_reverse_status                                                   u:object_r:sysfs_powershare:s0
+
+# Audio card state, display fps
+genfscon sysfs /kernel/snd_card/card_state                                                              u:object_r:vendor_sysfs_snd_card:s0
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-sde-crtc-0/measured_fps     u:object_r:vendor_sysfs_graphics:s0
+
+# Nothing stability procfs nodes (stock labels them proc_meminfo)
+genfscon proc /nt_meminfo       u:object_r:proc_meminfo:s0
+genfscon proc /nt_value_check   u:object_r:proc_meminfo:s0

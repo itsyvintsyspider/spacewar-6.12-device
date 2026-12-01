@@ -1,0 +1,17 @@
+type sltntc, domain, coredomain;
+type sltntc_exec, system_file_type, exec_type, file_type;
+type sltntc_service, service_manager_type;
+
+init_daemon_domain(sltntc)
+
+binder_use(sltntc)
+binder_service(sltntc)
+add_service(sltntc, sltntc_service)
+
+# Thermal zones and power supplies
+allow sltntc sysfs_thermal:dir r_dir_perms;
+allow sltntc sysfs_thermal:file r_file_perms;
+dontaudit sltntc sysfs_batteryinfo:file r_file_perms;
+allow sltntc proc_shell_temp:file rw_file_perms;
+allow sltntc system_data_file:dir search;
+type proc_shell_temp, fs_type, proc_type;

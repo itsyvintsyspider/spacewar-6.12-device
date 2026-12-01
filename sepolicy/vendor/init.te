@@ -1,2 +1,4 @@
 # Fingerprint
 set_prop(init, vendor_fingerprint_prop)
+
+allow init self:capability sys_module;

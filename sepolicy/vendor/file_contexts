@@ -25,6 +25,7 @@
 /dev/goodix_fp                                                                                    u:object_r:fingerprint_device:s0
 /mnt/vendor/persist/goodix(/.*)?                                                                  u:object_r:fingerprint_vendor_data_file:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.phone1    u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gnss@2\.1-service-qti    u:object_r:hal_gnss_default_exec:s0
 
 # LEDs
 /sys/devices/platform/soc/984000.i2c/i2c-0/0-0020/leds/aw210xx_led(/.*)?                          u:object_r:sysfs_leds:s0
@@ -40,6 +41,7 @@
 # Vibrator
 /dev/aw8697_haptic                                                                                u:object_r:aac_richtap_dev_device:s0
 /(vendor|system/vendor)/bin/hw/vendor\.aac\.hardware\.richtap\.vibrator-service\.aac              u:object_r:hal_vibrator_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.phone1                        u:object_r:hal_vibrator_default_exec:s0
 
 /dev/dma_heap/qcom,system                    u:object_r:vendor_dmabuf_system_heap_device:s0
 /dev/dma_heap/qcom,system-uncached           u:object_r:vendor_dmabuf_system_uncached_heap_device:s0
@@ -52,3 +54,15 @@
 /dev/dma_heap/qcom,display                   u:object_r:vendor_dmabuf_display_heap_device:s0
 /dev/dma_heap/qcom,audio-ml                  u:object_r:vendor_dmabuf_audio_ml_heap_device:s0
 /dev/dma_heap/qcom,user-contig               u:object_r:vendor_dmabuf_user_contig_heap_device:s0
+
+# ION shim loaded into bootanim and zygote
+/(vendor|system/vendor)/lib64/libion_dmabuf\.so                                    u:object_r:same_process_hal_file:s0
+/dev/ion                                                                           u:object_r:ion_device:s0
+
+# Services that ran in the init domain for lack of a label
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.lights\.service                                      u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.noth\.hardware\.sensor\.sensor_extension@1\.0-service               u:object_r:hal_sensors_default_exec:s0
+
+# Module loading script runs as vendor_modprobe
+/(vendor|system/vendor)/bin/system_dlkm_modprobe\.sh                                                    u:object_r:vendor_toolbox_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.omx@1\.0-service\.phone1 u:object_r:mediacodec_exec:s0

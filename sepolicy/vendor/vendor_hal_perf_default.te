@@ -1,0 +1,6 @@
+# Perf HAL boosts apps and reads the foreground process state
+binder_call(vendor_hal_perf_default, surfaceflinger)
+allow vendor_hal_perf_default vendor_hal_vnddisplayconfig_service:service_manager find;
+allow vendor_hal_perf_default self:capability net_admin;
+allow vendor_hal_perf_default system_server:dir search;
+allow vendor_hal_perf_default system_server:file r_file_perms;
