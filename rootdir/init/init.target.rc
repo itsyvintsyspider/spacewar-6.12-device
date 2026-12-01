@@ -273,6 +273,16 @@ on boot
     #start ft-diag
     start ft_diag
 
+    # nothing_task_meminfo (stock TFT-1534)
+    chmod 550 /proc/nt_meminfo/
+    chown system system /proc/nt_meminfo/
+    chmod 550 /proc/nt_meminfo/show_all_dma
+    chown system system /proc/nt_meminfo/show_all_dma
+    chmod 550 /proc/nt_meminfo/show_all_tasks
+    chown system system /proc/nt_meminfo/show_all_tasks
+    chmod 550 /proc/nt_meminfo/show_all_task_dma
+    chown system system /proc/nt_meminfo/show_all_task_dma
+
 
 #add by Dylan for TFT-404
 on property:persist.vendor.stability.force_key_warm_reset=1
