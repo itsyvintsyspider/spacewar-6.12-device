@@ -58,6 +58,7 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64 \
     libcamera2ndk_vendor \
+    libui-v34 \
     vendor.qti.hardware.camera.postproc@1.0.vendor
 
 # Dalvik
@@ -228,6 +229,11 @@ PRODUCT_BOOT_JARS += \
     nothing-fwk
 
 # Overlays
+PRODUCT_PACKAGE_OVERLAYS += device/nothing/phone1/framework/overlay-launcher
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/nothing/phone1/framework/overlay-launcher
+PRODUCT_PACKAGE_OVERLAYS += device/nothing/phone1/framework/overlay-fonts
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/nothing/phone1/framework/overlay-fonts
+
 PRODUCT_PACKAGES += \
     Phone1CarrierConfig \
     Phone1Frameworks \
@@ -274,13 +280,13 @@ TARGET_COMMON_QTI_COMPONENTS := \
     wfd \
     wlan
 
-# Sensors
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
 # Powershare
 PRODUCT_PACKAGES += \
     vendor.aospa.powershare-service
 
+# Sensors
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.barometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
@@ -299,36 +305,9 @@ PRODUCT_PACKAGES += \
 # Storage
 PRODUCT_CHARACTERISTICS := nosdcard
 
-# Thermal
-PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.qti
-
-# Treble
-PRODUCT_FULL_TREBLE_OVERRIDE := true
-PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
-
 # System Helper
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.systemhelper@1.0.vendor
-
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.phone1
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
-
-# WLAN
-PRODUCT_PACKAGES += \
-    firmware_wlanmdsp.otaupdate_symlink \
-    firmware_wlan_mac.bin_symlink \
-    firmware_WCNSS_qcom_cfg.ini_symlink
-
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
-# Vendor
-$(call inherit-product, vendor/nothing/phone1/phone1-vendor.mk)
-# $(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
 
 # Telephony
 # qti-telephony.mk only enables librmnetctl's legacy API (adpl needs it) for kernel <= 5.10.
@@ -341,9 +320,48 @@ PRODUCT_PACKAGES += \
     QtiTelephonyServicePong
 
 # Starts qcrild; the QCOM common makefile skips it for TARGET_KERNEL_VERSION 6.12
+PRODUCT_PACKAGES += \
+    init.qcom.legacy_qcrild.rc
+
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
+# Treble
+PRODUCT_FULL_TREBLE_OVERRIDE := true
+PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
+
+# Vendor
+$(call inherit-product, vendor/nothing/phone1/phone1-vendor.mk)
+$(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
+
+# OMX service (64-bit build for the surface-encoder input surface)
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service.phone1
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.phone1
+
+PRODUCT_COPY_FILES += \
+    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+
+# WLAN
 # lahaina defaults to the legacy wlan variant regardless of kernel version; force non-legacy to match 6.12.
 TARGET_WLAN_COMPONENT_VARIANT := wlan
 
 PRODUCT_PACKAGES += \
-    init.qcom.legacy_qcrild.rc
+    firmware_wlanmdsp.otaupdate_symlink \
+    firmware_wlan_mac.bin_symlink \
+    firmware_WCNSS_qcom_cfg.ini_symlink
 
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
+
+# Shell temperature estimator (needs simulated_ntc.ko)
+PRODUCT_PACKAGES += \
+    sltntc \
+    sltntc.conf \
+    sltntc_SM7325.conf
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += persist.sys.sltntc.enable=1

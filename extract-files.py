@@ -163,6 +163,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libvpplibrary.so',
     ): blob_fixup()
         .replace_needed('libion.so', 'libion_dmabuf.so'),
+    'vendor/lib64/camera/components/com.vidhance.node.processing.so': blob_fixup()
+        .replace_needed('libui.so', 'libui-v34.so'),
     ('vendor/lib64/libwvhidl.so', 'vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
     ('vendor/lib64/nfc_nci_nxp_snxxx.so'): blob_fixup()

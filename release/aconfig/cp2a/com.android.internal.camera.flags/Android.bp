@@ -1,0 +1,8 @@
+// NTCamera adds surfaces after configuring the session; the A17 copy of the OutputConfiguration drops them
+aconfig_values {
+    name: "aconfig-values-phone1-cp2a-com.android.internal.camera.flags-all",
+    package: "com.android.internal.camera.flags",
+    srcs: [
+        "*_flag_values.textproto",
+    ],
+}

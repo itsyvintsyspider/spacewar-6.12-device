@@ -1,0 +1,40 @@
+// Own name: the AOSP module owns the stock install paths (64-bit copy of the AOSP service)
+// AOSP's OMX service is 32-bit only; HIDL Codec2 needs it for the input surface of surface encoders
+cc_binary {
+    name: "android.hardware.media.omx@1.0-service.phone1",
+    relative_install_path: "hw",
+    vendor: true,
+
+    srcs: ["main_codecservice.cpp"],
+
+    shared_libs: [
+        "libbinder",
+        "libutils",
+        "liblog",
+        "libbase",
+        "libavservices_minijail",
+        "libcutils",
+        "libhidlbase",
+        "libstagefright_omx",
+        "libstagefright_xmlparser",
+        "android.hardware.media.omx@1.0",
+        "android.hidl.memory@1.0",
+    ],
+
+    init_rc: ["android.hardware.media.omx@1.0-service.phone1.rc"],
+
+    required: ["mediacodec.phone1.policy"],
+
+    cflags: [
+        "-Werror",
+        "-Wall",
+        "-Wno-error=deprecated-declarations",
+    ],
+}
+
+prebuilt_etc {
+    name: "mediacodec.phone1.policy",
+    sub_dir: "seccomp_policy",
+    vendor: true,
+    src: "mediacodec.phone1.policy",
+}

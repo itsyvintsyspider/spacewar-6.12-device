@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicit weights: the type-scale names alone render regular in SystemUI -->
+    <style name="TextAppearance.StatusBar.Default" parent="@*android:style/TextAppearance.StatusBar.Icon">
+        <item name="android:textSize">@dimen/status_bar_clock_size</item>
+        <item name="android:fontFamily">"variable-label-large-emphasized"</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textColor">@color/status_bar_clock_color</item>
+    </style>
+
+    <style name="TextAppearance.QS.Status.Clock">
+        <item name="android:fontFamily">variable-display-small-emphasized</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+</resources>

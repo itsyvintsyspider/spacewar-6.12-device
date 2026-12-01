@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicit weights for notification title and app header -->
+    <style name="TextAppearance.DeviceDefault.Notification.Title" parent="TextAppearance.Material.Notification.Title">
+        <item name="fontFamily">variable-title-small-emphasized</item>
+        <item name="textFontWeight">600</item>
+    </style>
+</resources>

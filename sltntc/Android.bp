@@ -1,0 +1,45 @@
+// Nothing's shell-temperature estimator. Writes the shell_* zones that
+// simulated_ntc.ko exposes through /proc/shell-temp.
+cc_prebuilt_binary {
+    name: "sltntc",
+    srcs: ["proprietary/sltntc"],
+    system_ext_specific: true,
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    init_rc: ["sltntc.rc"],
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libcrypto",
+        "libcutils",
+        "libhidlbase",
+        "libhidltransport",
+        "libhwbinder",
+        "liblog",
+        "libutils",
+        "android.hardware.health@1.0",
+        "android.hardware.health@2.0",
+    ],
+    arch: {
+        arm64: {
+            enabled: true,
+        },
+    },
+    compile_multilib: "64",
+}
+
+prebuilt_etc {
+    name: "sltntc.conf",
+    src: "proprietary/sltntc.conf",
+    sub_dir: "sltntc",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "sltntc_SM7325.conf",
+    src: "proprietary/sltntc_SM7325.conf",
+    sub_dir: "sltntc",
+    system_ext_specific: true,
+}
