@@ -109,6 +109,11 @@ BOARD_HAVE_QCOM_FM := false
 PRODUCT_VENDOR_PROPERTIES += \
     persist.sys.fuse.passthrough.enable=true
 
+# Graphics: Skia on Vulkan for apps and for SurfaceFlinger's RenderEngine
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.hwui.renderer=skiavk \
+    debug.renderengine.backend=skiavkthreaded
+
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0 \
@@ -143,11 +148,15 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/prebuilt/blobs/gnss/seccomp/gnss@2.0-xtwifi-client.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/gnss@2.0-xtwifi-client.policy
 
 # GPU
-# Stock adreno-r libgsl with NEEDED libion.so repointed to libion_dmabuf.so;
-# listed first so these win over the adreno-r copies of the same destination.
+# The Adreno 837.0.9 driver carries its own libgsl; without it use the stock
+# adreno-r libgsl with NEEDED libion.so repointed to libion_dmabuf.so.
+# Listed first so these win over the adreno-r copies of the same destination.
+include $(DEVICE_PATH)/prebuilt/adreno837/adreno837.mk
+ifeq ($(ADRENO837_LIBS),)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/prebuilt/gsl/lib/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgsl.so \
     $(DEVICE_PATH)/prebuilt/gsl/lib64/libgsl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgsl.so
+endif
 
 # HIDL
 PRODUCT_PACKAGES += \
