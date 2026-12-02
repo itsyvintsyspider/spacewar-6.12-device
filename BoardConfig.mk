@@ -73,6 +73,7 @@ BOARD_KERNEL_CMDLINE := \
     panic=5 \
     printk.devkmsg=on \
     androidboot.selinux=permissive \
+    sched_walt.disable=1 \
     dwc3.dyndbg=+p \
     dwc3_msm.dyndbg=+p
 # clk/pd_ignore_unused: 6.12 gates unused clocks/power domains before the
