@@ -33,7 +33,6 @@ import /vendor/etc/init/hw/init.qti.kernel.rc
 import /vendor/etc/init/hw/init.qcom.legacy_qcrild.rc
 
 on early-init
-    write /proc/sys/kernel/sched_boost 1
     wait /sys/devices/soc0/soc_id
 
     # 6.12 has no uevent firmware fallback; the camera ICP firmware is only found via this path
@@ -524,3 +523,8 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/bus_dcvs/DDR/boost_freq 200000
     write /sys/devices/system/cpu/bus_dcvs/LLCC/boost_freq 150000
     write /sys/devices/system/cpu/bus_dcvs/L3/boost_freq 300000
+
+# Device boot defaults: WALT-less scheduler tuning, Reflex and the animation scale.
+# Run once the Qualcomm post-boot script is done, since it sets schedutil.
+on property:init.svc.kernel-post-boot=stopped && property:sys.boot_completed=1
+    exec - root root -- /vendor/bin/init.phone1.sh

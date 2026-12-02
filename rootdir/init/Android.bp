@@ -44,6 +44,12 @@ sh_binary {
     vendor: true,
 }
 
+sh_binary {
+    name: "init.phone1.sh",
+    src: "init.phone1.sh",
+    vendor: true,
+}
+
 prebuilt_etc {
     name: "init.target.rc",
     src: "init.target.rc",

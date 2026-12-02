@@ -169,6 +169,7 @@ PRODUCT_PACKAGES += \
     init.phone1.display.rc \
     init.qti.media.rc \
     init.qti.media.sh \
+    init.phone1.sh \
     init.target.rc \
     ueventd.nothing.rc
 
