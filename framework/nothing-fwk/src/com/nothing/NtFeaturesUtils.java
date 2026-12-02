@@ -6,9 +6,11 @@ import android.os.SystemProperties;
 import java.math.BigInteger;
 import java.util.BitSet;
 
-public class NtFeaturesUtils {
+public class NtFeaturesUtils extends NtFeatures {
 
-    private static final BitSet sFeatures = new BitSet(79);
+    private static final int MAX_FEATURE = 155;
+
+    private static final BitSet sFeatures = new BitSet(MAX_FEATURE + 1);
 
     static {
         final String fullProp = SystemProperties.get("ro.build.nothing.feature.base", "0");
@@ -22,7 +24,7 @@ public class NtFeaturesUtils {
 
     public static boolean isSupport(int... features) {
         for (int feature : features) {
-            if (feature < 0 || feature > 78) {
+            if (feature < 0 || feature > MAX_FEATURE) {
                 return false;
             }
             if (!sFeatures.get(feature)) {
