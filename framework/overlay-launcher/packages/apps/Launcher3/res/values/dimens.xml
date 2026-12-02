@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lighter blur behind folders and the home organizer -->
+    <dimen name="folder_blur_radius">15dp</dimen>
+    <dimen name="home_organizer_background_blur_radius">15dp</dimen>
+</resources>

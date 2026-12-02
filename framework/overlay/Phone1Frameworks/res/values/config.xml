@@ -486,4 +486,7 @@
     <!-- Shutdown if the battery temperature exceeds (this value * 0.1) Celsius. -->
     <integer name="config_shutdownBatteryTemperature">600</integer>
 
+    <!-- Launcher app open/close blur re-blurs every frame of the transition and jitters -->
+    <bool name="config_enableAppLaunchBlur">false</bool>
+
 </resources>

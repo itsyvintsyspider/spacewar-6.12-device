@@ -16,8 +16,8 @@ debug.sf.enable_advanced_sf_phase_offset=0
 debug.sf.high_fps_early_gl_phase_offset_ns=-6500000
 debug.sf.latch_unsignaled=0
 debug.sf.auto_latch_unsignaled=1
-# Gaussian had the fewest missed frames in the app drawer blur test
-debug.renderengine.blur_algorithm=gaussian
+# Dual-filter Kawase is the cheapest blur; felt smooth on Vulkan with app launch blur off
+debug.renderengine.blur_algorithm=kawase2
 
 # Nothing OS default sounds (stock keeps these in the odm build.prop)
 ro.config.alarm_alert=01_bedside.ogg
