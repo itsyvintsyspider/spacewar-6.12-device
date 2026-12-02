@@ -518,8 +518,9 @@ on property:init.svc.vendor.modprobe=stopped
     exec - root root -- /vendor/bin/modprobe -a -d /vendor/lib/modules cfg80211 mac80211 wlan btpower
 
 # The dcvs driver starts every bus with boost_freq at its maximum and nothing
-# resets it, so DDR and LLCC sit at full clock. Their bwmon voters work, so
-# drop the clamp. L3 stays pinned: memlat, which drives it, never probes.
+# resets it, so DDR, LLCC and L3 sit at full clock. Their bwmon and memlat
+# voters work, so drop the clamp.
 on property:sys.boot_completed=1
     write /sys/devices/system/cpu/bus_dcvs/DDR/boost_freq 200000
     write /sys/devices/system/cpu/bus_dcvs/LLCC/boost_freq 150000
+    write /sys/devices/system/cpu/bus_dcvs/L3/boost_freq 300000
