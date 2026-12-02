@@ -17,3 +17,7 @@ genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-sde-c
 # Nothing stability procfs nodes (stock labels them proc_meminfo)
 genfscon proc /nt_meminfo       u:object_r:proc_meminfo:s0
 genfscon proc /nt_value_check   u:object_r:proc_meminfo:s0
+
+# WALT-less scheduler defaults
+genfscon proc /sys/kernel/sched_pelt_multiplier             u:object_r:vendor_proc_sched_tuning:s0
+genfscon sysfs /module/sched_walt                           u:object_r:vendor_sysfs_sched_walt:s0

@@ -66,3 +66,6 @@
 # Module loading script runs as vendor_modprobe
 /(vendor|system/vendor)/bin/system_dlkm_modprobe\.sh                                                    u:object_r:vendor_toolbox_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.media\.omx@1\.0-service\.phone1 u:object_r:mediacodec_exec:s0
+
+# WALT-less scheduler defaults run in the Qualcomm init shell domain
+/(vendor|system/vendor)/bin/init\.phone1\.sh                                        u:object_r:vendor_qti_init_shell_exec:s0

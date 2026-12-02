@@ -5,3 +5,7 @@ type fingerprint_device, dev_type;
 type aac_richtap_dev_device, dev_type;
 
 type vendor_sysfs_snd_card, fs_type, sysfs_type;
+
+# WALT-less scheduler defaults set by init.phone1.sh
+type vendor_proc_sched_tuning, proc_type, fs_type;
+type vendor_sysfs_sched_walt, fs_type, sysfs_type;

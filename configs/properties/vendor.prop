@@ -64,3 +64,6 @@ ro.soc.manufacturer=QTI
 
 # SPU
 vendor.gatekeeper.disable_spu=true
+
+# First-boot defaults: the animation scales are seeded once after a data wipe
+persist.vendor.phone1.anim_seeded=0

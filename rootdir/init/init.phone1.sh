@@ -1,5 +1,5 @@
 #! /vendor/bin/sh
-# Device boot defaults: the WALT-less scheduler setup and the first-boot animation scale.
+# Device boot defaults: the WALT-less scheduler setup.
 
 read walt_off < /sys/module/sched_walt/parameters/disable
 if [ "$walt_off" = Y ]; then
@@ -20,10 +20,3 @@ if [ "$walt_off" = Y ]; then
         esac
     done
 fi
-
-# Seed the animation scales once; later changes by the user stay
-for scale in window_animation_scale transition_animation_scale animator_duration_scale; do
-    if [ "$(/system/bin/settings get global $scale)" = null ]; then
-        /system/bin/settings put global $scale 0.91
-    fi
-done

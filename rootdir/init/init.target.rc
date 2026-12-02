@@ -528,3 +528,9 @@ on property:sys.boot_completed=1
 # Run once the Qualcomm post-boot script is done, since it sets schedutil.
 on property:init.svc.kernel-post-boot=stopped && property:sys.boot_completed=1
     exec - root root -- /vendor/bin/init.phone1.sh
+
+# Seed the animation scales once after a data wipe; later changes by the user stay.
+# The settings command is a framework call, so it runs in the shell domain.
+on property:sys.boot_completed=1 && property:persist.vendor.phone1.anim_seeded=0
+    setprop persist.vendor.phone1.anim_seeded 1
+    exec u:r:shell:s0 shell shell -- /system/bin/sh -c "settings put global window_animation_scale 0.91; settings put global transition_animation_scale 0.91; settings put global animator_duration_scale 0.91"

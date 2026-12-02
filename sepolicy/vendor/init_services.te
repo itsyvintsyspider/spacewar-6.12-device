@@ -17,3 +17,12 @@ allow vendor_location fwk_sensor_service:service_manager find;
 # Property enumeration by apps is noise
 dontaudit { untrusted_app_all priv_app platform_app system_app gmscore_app } property_type:file { getattr open map read };
 dontaudit untrusted_app_all { proc_vmstat proc_zoneinfo proc_version }:file { getattr open read };
+
+# init.phone1.sh: WALT-less scheduler defaults and the Reflex governor
+allow vendor_qti_init_shell vendor_sysfs_sched_walt:dir search;
+allow vendor_qti_init_shell vendor_sysfs_sched_walt:file r_file_perms;
+allow vendor_qti_init_shell { vendor_proc_sched_tuning proc_sched }:file w_file_perms;
+allow vendor_qti_init_shell sysfs_devices_system_cpu:dir r_dir_perms;
+allow vendor_qti_init_shell sysfs_devices_system_cpu:file rw_file_perms;
+allow vendor_qti_init_shell cgroup:dir search;
+allow vendor_qti_init_shell cgroup:file w_file_perms;
