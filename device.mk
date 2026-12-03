@@ -135,9 +135,9 @@ BOARD_HAVE_QCOM_FM := false
 PRODUCT_VENDOR_PROPERTIES += \
     persist.sys.fuse.passthrough.enable=true
 
-# Graphics: Skia on Vulkan for apps and for SurfaceFlinger's RenderEngine
+# Graphics: Skia on GL for apps (Vulkan HWUI aborts MACL Connect), Vulkan for RenderEngine
 PRODUCT_SYSTEM_PROPERTIES += \
-    debug.hwui.renderer=skiavk \
+    debug.hwui.renderer=skiagl \
     debug.renderengine.backend=skiavkthreaded
 
 # Gatekeeper
